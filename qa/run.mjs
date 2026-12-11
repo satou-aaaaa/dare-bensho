@@ -32,7 +32,7 @@ const amts = (q) => [...q.matchAll(/(?:\d+万\d*|\d+)円/g)].map((m) => yenOf(m[
 const fmt = (n) => (n >= 10000 ? `${Math.floor(n / 10000)}万${n % 10000 ? n % 10000 : ""}円` : `${n}円`);
 const num = (q, re) => { const m = q.match(re); return m ? +m[1] : NaN; };
 const FIX = { kane: "お金で払う", kokoro: "心の苦しみの分も賠償する", osanai: "子ども自身は賠償の責任を負わない", kyusho: "店員に請求することができる", dareka: "全員が連帯して責任を負う",
-  kinshin: "財産の損害がなくても賠償を求められる", taiji: "生まれたものとみなして、賠償を求められる", sousai: "賠償の額が減らされることがある", meiyo: "名誉を回復する処分も求められる", kyushoken: "その業者に請求できる" };
+  kinshin: "財産の損害がなくても賠償を求められる", taiji: "生まれたものとみなして、賠償を求められる", sousai: "額が減ることがある", meiyo: "名誉を回復する処分も求められる", kyushoken: "その業者に請求できる" };
 const who = (q, re) => { const m = q.match(re); return m ? m[1] : null; };
 function resolve(P) {
   const q = P.q;
